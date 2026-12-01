@@ -76,7 +76,7 @@ function answer(v){if(busy)return;busy=true;var x=Q[S.i];S.A[x.q]=v;save();rende
 function setText(v){var x=Q[S.i];if(v&&v.trim())S.A[x.q]=v;else delete S.A[x.q];save()}
 function skip(){var x=Q[S.i];if(x.type!=="text")delete S.A[x.q];save();next()}
 function restart(){S={screen:"q",i:0,hist:[],A:{}};save();render()}
-function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&","<":"<",">":">",'"':"""}[c]})}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return"\u0026#"+c.charCodeAt(0)+";"})}
 var app=document.getElementById("app");
 function render(){var h="";
  if(S.screen==="start"){
@@ -105,7 +105,7 @@ function render(){var h="";
    h+='</div>';
    if(x.type==="gate")h+='<p class="small">If you tap No, the questions in this part are skipped.</p>';
   }
-  h+='<div class="nav"><button data-act="back">&larr; Back</button><button data-act="skip">Skip</button></div>';
+  h+='<div class="nav"><button data-act="back">← Back</button><button data-act="skip">Skip</button></div>';
  } else {
   h+='<h1>All done. Thank you!</h1><p class="ok">You answered '+answered()+' of '+Q.length+' questions.</p>';
   h+='<p>Tap the button below, then choose how to send (text message, email, or another app) and pick the person who sent you this link.</p>';
@@ -113,7 +113,7 @@ function render(){var h="";
   h+='<p class="small" id="msg"></p>';
   h+='<p class="small">If sending does not work, tap Copy and paste it into a text or email.</p><button class="big alt" data-act="copy">Copy</button>';
   h+='<textarea class="codebox" id="code" readonly aria-label="Your answer code">'+esc(message())+'</textarea>';
-  h+='<div class="nav"><button data-act="back">&larr; Back</button><button data-act="review">Go to start</button></div>';
+  h+='<div class="nav"><button data-act="back">← Back</button><button data-act="review">Go to start</button></div>';
  }
  app.innerHTML=h;window.scrollTo&&window.scrollTo(0,0);
  var ta=document.getElementById("ta");if(ta)ta.addEventListener("input",function(){setText(ta.value)});
